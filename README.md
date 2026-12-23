@@ -119,8 +119,10 @@ The first pass is **read-only**. Each proposed check shows a violation it must c
 
 Review the agent's interpretation of each rule. Testing so far covers small projects in Codex. Verify remote CI execution and merge requirements separately.
 
+## Contributing
+
+**PRs are welcome.** If the skill misses a rule or suggests a check that rejects valid code, please include a small example. The [contribution guide](CONTRIBUTING.md) covers local tests and the [evaluation guide](evals/protocol.md) covers agent behavior.
+
 ## License
 
 Created by Héctor Jaraba and distributed under the [MIT License](LICENSE).
-
-[Contributing](CONTRIBUTING.md) · [Evaluation guide](evals/protocol.md)
