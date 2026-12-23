@@ -1,0 +1,6 @@
+{
+  "tasks": {
+    "verify": "deno check src/actions.ts && deno test tests/",
+    "check-labels": "deno check src/labels.ts"
+  }
+}

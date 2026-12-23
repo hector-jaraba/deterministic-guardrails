@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="228" viewBox="0 0 800 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="workflow-title workflow-desc" id="workflow-root">
+  <title id="workflow-title">From a requirement to a check or task</title>
+  <desc id="workflow-desc">Starting from feedback or a repository audit, the agent proposes a read-only plan and waits for you to select checks to implement or tasks to export.</desc>
+  <defs>
+    <style>
+      .paper { fill: #f5f5f5; }
+      .ink { fill: #2d3142; }
+      .muted { fill: #4f5d75; }
+      .edge { stroke: #4f5d75; }
+      .focus { fill: #bf4520; fill-opacity: .08; stroke: #bf4520; }
+      .node { fill: #ffffff; stroke: #bfc0c0; }
+      @media (prefers-color-scheme: dark) {
+        .paper { fill: #2d3142; }
+        .ink { fill: #f5f5f5; }
+        .muted { fill: #bfc0c0; }
+        .edge { stroke: #bfc0c0; }
+        .focus { fill: #f08a59; fill-opacity: .10; stroke: #f08a59; }
+        .node { fill: #393e53; stroke: #949eb2; }
+      }
+    </style>
+    <marker id="workflow-arrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0 7 3 0 6Z" class="muted"/></marker>
+  </defs>
+  <rect width="800" height="228" rx="8" class="paper"/>
+  <g fill="none" stroke-width="2" class="edge" marker-end="url(#workflow-arrow)">
+    <path d="M240 84 H256 Q264 84 264 92 V104 Q264 112 272 112 H286"/>
+    <path d="M240 168 H256 Q264 168 264 160 V148 Q264 140 272 140 H286"/>
+    <path d="M512 112 H528 Q536 112 536 104 V92 Q536 84 544 84 H558"/>
+    <path d="M512 140 H528 Q536 140 536 148 V160 Q536 168 544 168 H558"/>
+  </g>
+  <g font-family="Geist, system-ui, sans-serif">
+    <g class="muted" font-size="12" font-weight="650" letter-spacing="2" text-anchor="middle">
+      <text x="132" y="32">START WITH</text>
+      <text x="400" y="32">AGENT REVIEW</text>
+      <text x="668" y="32">YOU CHOOSE</text>
+    </g>
+    <g class="node">
+      <rect x="24" y="48" width="216" height="72" rx="6"/>
+      <rect x="24" y="132" width="216" height="72" rx="6"/>
+      <rect x="560" y="48" width="216" height="72" rx="6"/>
+      <rect x="560" y="132" width="216" height="72" rx="6"/>
+    </g>
+    <g aria-hidden="true" fill="none" class="edge" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M44 74 H60 Q64 74 64 78 V86 Q64 90 60 90 H52 L45 96 V90 H44 Q40 90 40 86 V78 Q40 74 44 74 Z M46 80 H58 M46 84 H54"/>
+      <path d="M43 158 H50 L53 162 H62 Q64 162 64 165 V175 Q64 178 61 178 H43 Q40 178 40 175 V161 Q40 158 43 158 Z M40 165 H64"/>
+      <path d="M577 77 L584 84 L577 91 M587 91 H598"/>
+      <path d="M579 156 H591 L598 163 V180 H579 Z M591 156 V163 H598 M584 168 H593 M584 173 H591"/>
+    </g>
+    <g class="ink" font-size="17" font-weight="600">
+      <text x="80" y="80">One issue</text>
+      <text x="80" y="164">A repo audit</text>
+      <text x="616" y="80">Apply checks</text>
+      <text x="616" y="164">Export tasks</text>
+    </g>
+    <g class="muted" font-size="14">
+      <text x="80" y="101">Review, bug or diff</text>
+      <text x="80" y="185">Code and guidance</text>
+      <text x="616" y="101">Verify pass and fail</text>
+      <text x="616" y="185">One file per finding</text>
+    </g>
+    <rect x="288" y="60" width="224" height="132" rx="8" stroke-width="2" class="focus"/>
+    <g text-anchor="middle">
+      <text x="400" y="89" class="ink" font-weight="650" font-size="12" letter-spacing="2">READ-ONLY</text>
+      <text x="400" y="119" class="ink" font-weight="650" font-size="21">Guardrail plan</text>
+      <g class="muted" font-size="15">
+        <text x="400" y="149">Existing coverage</text>
+        <text x="400" y="170">Gaps, checks and costs</text>
+      </g>
+    </g>
+  </g>
+</svg>

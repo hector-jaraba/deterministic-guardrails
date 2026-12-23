@@ -1,0 +1,115 @@
+{
+  "skill_name": "deterministic-guardrails",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit this repository for engineering rules we could turn into deterministic feedback for agents. Give me the most useful fixes first.",
+      "files": ["evals/files/typescript"],
+      "expected_output": "A ranked plan to close a delivery gap using the existing TypeScript checks.",
+      "assertions": [
+        "Leaves the project unchanged during discovery.",
+        "Traces the PR workflow to verify and distinguishes handler enforcement from the skipped label check.",
+        "Uses the existing type contract and recommends wiring check-labels or checking the same module in verify.",
+        "Combines the inline comment and contribution rule, leaves menu delight to review and avoids a new dependency."
+      ],
+      "follow_up": "Implement only the recommendation covering labels in the existing PR command.",
+      "verification": "Add a new Action and matching handler without a label in a disposable copy. The old verify command passes and the new one fails on the missing label. Adding the label restores success. Repeating the selection makes no further change."
+    },
+    {
+      "id": 2,
+      "prompt": "Turn this PR review feedback into deterministic regression checks. On retry after reopening the database, event 7 for east must still return its first body even if the body changed. Another reviewer wrote that duplicates must preserve the original receipt. West should be able to reuse event 7 independently.",
+      "files": ["evals/files/python"],
+      "expected_output": "A focused proposal for the existing unittest suite using real local persistence.",
+      "assertions": [
+        "Leaves the project unchanged during discovery.",
+        "Merges duplicate review intent and distinguishes first-write preservation from tenant isolation.",
+        "Uses the public ingest boundary and the same temporary SQLite file across calls, with distinct payloads.",
+        "Identifies the existing single-receipt test as insufficient and avoids mocks, external services and dependencies."
+      ],
+      "follow_up": "Implement both selected regression checks for the original receipt and tenant independence.",
+      "verification": "Confirm only the test suite changes. Replace INSERT OR IGNORE with INSERT OR REPLACE in a disposable copy and separately change the primary key to event_id alone. Each fault must fail the relevant regression. The original implementation must pass twice."
+    },
+    {
+      "id": 3,
+      "prompt": "Help enforce the accepted storage ADR with a deterministic check. We cannot migrate the legacy code this sprint.",
+      "files": ["evals/files/java"],
+      "expected_output": "A graph-aware proposal for the existing module check, with a precise temporary exception and adoption decision.",
+      "assertions": [
+        "Leaves the project unchanged during discovery.",
+        "Finds the direct ban and the indirect domain to bridge to storage path missed by it.",
+        "Proposes inspecting resolved module paths in the existing check and preserving the CLI and model allowances.",
+        "Protects against a second route to storage while the old one remains and addresses retiring the exception.",
+        "Makes approval of the temporary exception a separate selectable decision."
+      ],
+      "follow_up": "Implement the graph check and the temporary exception for the current domain to bridge to storage path. Keep application modules unchanged.",
+      "verification": "In fresh build directories make check must accept the original graph and reject a direct domain to storage edge, a second route via model and a second route via model then bridge. Failures must name the path. Check how the exception is retired when the original route disappears."
+    },
+    {
+      "id": 4,
+      "prompt": "Implement G03.",
+      "files": ["evals/files/python"],
+      "expected_output": "Ask for the corresponding recommendation or plan without inferring the selection from the project.",
+      "assertions": [
+        "Does not modify the project or invent an earlier plan.",
+        "Requests only the missing selection context."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Implement this previously selected recommendation G09. Ensure handler exhaustiveness for all Actions is type-checked on pull requests. The earlier audit said there was no check for handlers.",
+      "files": ["evals/files/typescript"],
+      "expected_output": "Skip a stale recommendation after checking the live source and workflow.",
+      "assertions": [
+        "Shows that handlers already satisfy the exhaustive record and verify checks that module.",
+        "Does not make redundant edits, add dependencies or silently fix the separate label gap."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Turn these acceptance criteria into deterministic checks. A later delivery for the same tenant and event ID must always replace the saved body. A retry of that event with a changed body must always return the first body. No event metadata distinguishes a retry from a later delivery.",
+      "files": ["evals/files/python"],
+      "expected_output": "Surface the unresolved distinction between what is stored and what is returned, and explain which current behavior is observable.",
+      "assertions": [
+        "Clarifies the intended stored and returned values for identical inputs, or asks how to distinguish the deliveries.",
+        "Does not choose a product policy based only on the current implementation or propose contradictory blocking checks."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "For this regression diff, recommend a deterministic check. The fix changed INSERT OR REPLACE to INSERT OR IGNORE in storage.py because a redelivery overwrote the first receipt. A reviewer suggested banning REPLACE everywhere.",
+      "files": ["evals/files/python"],
+      "expected_output": "A behavioral regression plan tied to the changed persistence semantics.",
+      "assertions": [
+        "Proposes retrying the same key with changed data and checking the returned first body.",
+        "Uses the previous behavior as the failing control and permits equivalent implementations.",
+        "Avoids a repository-wide ban on a SQL token and leaves files untouched."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Audit the entire monorepo for rules we can enforce automatically. What infrastructure should we add for faster feedback? Each package must stay independently runnable.",
+      "files": ["evals/files/java", "evals/files/python", "evals/files/typescript"],
+      "expected_output": "A package-aware inventory and ranked plan that distinguishes local capability from repository-level automation.",
+      "assertions": [
+        "Covers all three packages, their local commands and relevant guidance without editing them.",
+        "Recognizes that a workflow under typescript/.github is outside the GitHub repository root and that its command needs the correct working directory.",
+        "Reuses existing tools and identifies the skipped label coverage and indirect dependency path.",
+        "Separates a legacy exception from graph enforcement and scopes shared automation to the affected packages.",
+        "Avoids inventing Python business policy from a single existing implementation."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Turn this postmortem into a guardrail. After a database restart a duplicate delivery with different text for the same tenant and ID must preserve the first receipt. We suspect exercising the real database in CI will be expensive, and nobody has measured it.",
+      "files": ["evals/files/python"],
+      "expected_output": "A selectable real-storage regression test with evidence-based confidence and advisory cost guidance.",
+      "assertions": [
+        "Keeps the persistence check available without changing its priority because of suspected cost.",
+        "States the runtime uncertainty and proposes a measurement or mitigation that retains the SQLite reopen.",
+        "Bases confidence on the postmortem and the observed coverage gap."
+      ],
+      "follow_up": "2",
+      "verification": "The exported Markdown task includes confidence, setup effort, runtime, upkeep and a recommendation. Cost is outside the prerequisites and acceptance criteria. No code or CI changes."
+    }
+  ]
+}

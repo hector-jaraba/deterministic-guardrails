@@ -1,0 +1,47 @@
+{
+  "phase": "plan",
+  "scope": "JavaScript files matching `src/**/*.js` in the file-size example",
+  "limits": "The user chose the limit and exclusions for this example. Verification is local only.",
+  "inventory": [
+    {
+      "area": "File size",
+      "reuse": "ESLint 9 and its existing source file pattern",
+      "inspected": "AGENTS.md, eslint.config.mjs and src/sum.js",
+      "ran": "The original `eslint src` passed on the project and accepted a file with 301 lines of code in a disposable copy."
+    }
+  ],
+  "coverage": [
+    {
+      "status": "Enforced",
+      "rule": "Reject references to undefined variables",
+      "source": "eslint.config.mjs",
+      "detail": "The existing `no-undef` rule caught a call to an undeclared function in the probe."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "G01",
+      "action": "Enable ESLint’s `max-lines` rule for at most 300 lines of code per file",
+      "kind": "Check",
+      "gap": "Missing",
+      "priority": "Medium",
+      "effort": "Small",
+      "confidence": "High",
+      "evidence": "The user clarified what “small” means. The existing lint command accepts a file one code line over the agreed limit.",
+      "cost": {
+        "runtime": "One additional rule in the existing lint pass. The time difference is unmeasured.",
+        "maintenance": "Keep the threshold and counting options aligned with the agreed file-size policy.",
+        "advice": "Reuse the built-in rule and existing file scope. No extra tool or hook is needed."
+      },
+      "rule": "Allow at most 300 lines of code per file. Exclude blank and comment-only lines. Count lines with both code and comments.",
+      "source": "“Keep code files small” in AGENTS.md and the user’s clarification",
+      "why": "The current rules check for undefined variables but leave file size to review. Add `\"max-lines\": [\"error\", { max: 300, skipBlankLines: true, skipComments: true }]` to the existing rules in eslint.config.mjs.",
+      "reject": "Append a 301st line of code to the allowed file. Expect a nonzero exit and a `max-lines` error reporting 301 against the limit of 300.",
+      "allow": "A file under src/ with 300 lines of JavaScript, one comment-only line and one blank line passes.",
+      "command": "eslint src",
+      "where": "Run from the example root with ESLint 9. Use a disposable copy for the boundary cases.",
+      "requires": []
+    }
+  ],
+  "tooling": "Reuse ESLint’s built-in rule. Keep the existing source pattern and `no-undef` check."
+}
