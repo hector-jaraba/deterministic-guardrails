@@ -2,6 +2,8 @@
 
 Run the commands below from the repository root with Python 3.9 or later. The validation and packaging scripts use only the standard library.
 
+The Skills CLI installs everything in [`skills/deterministic-guardrails/`](skills/deterministic-guardrails). Keep examples, tests and project documentation outside that folder. A root-level `SKILL.md` would cause the CLI to install the whole repository. If you change the license, update both copies together.
+
 ## Validate changes
 
 ```sh
@@ -17,7 +19,7 @@ For changes to how the agent interprets requirements or selects checks, follow t
 The [sample plan](examples/review.md) and [exported task](examples/G01.md) come from [the same input](examples/review.json). To preview the plan, pass that input to the renderer.
 
 ```sh
-python3 -B scripts/render_report.py < examples/review.json
+python3 -B skills/deterministic-guardrails/scripts/render_report.py < examples/review.json
 ```
 
 If you change the example, keep the [README](README.md#from-guidance-to-a-300-line-lint-rule), [walkthrough](examples/walkthroughs.md) and sample output consistent. The release tests compare both Markdown files with fresh output.
@@ -28,11 +30,11 @@ If you change the example, keep the [README](README.md#from-guidance-to-a-300-li
 python3 -B tools/package.py
 ```
 
-The packager reads the version from [SKILL.md](SKILL.md) and writes two ZIP files to `dist/`.
+The packager reads the version from [SKILL.md](skills/deterministic-guardrails/SKILL.md) and writes two ZIP files to `dist/`.
 
 | Archive | Contents |
 | --- | --- |
 | `deterministic-guardrails-v<version>.zip` | Installable skill with its references, scripts and license. |
 | `deterministic-guardrails-v<version>-source.zip` | Full source including documentation, examples, evaluations and packaging tools. |
 
-When adding files, check the [package manifest](tools/package.py) and run the tests from an extracted source archive to catch missing files.
+When adding runtime files, update `RUNTIME` in the [package manifest](tools/package.py). The tests check that the installable folder and ZIP contain exactly those files. Run the tests from an extracted source archive to catch missing files.

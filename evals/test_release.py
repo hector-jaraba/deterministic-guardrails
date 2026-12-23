@@ -9,8 +9,8 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-from scripts.render_report import render
-from tools.package import NAME, ROOT, package, version
+from evals.skill import render
+from tools.package import NAME, ROOT, RUNTIME, SKILL_DIR, package, version
 
 
 def document_urls(markdown):
@@ -21,7 +21,7 @@ def document_urls(markdown):
 
 class ReleaseTest(unittest.TestCase):
     def test_skill_identity_and_version(self):
-        body = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        body = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
         start, header, instructions = body.split("---", 2)
         self.assertEqual(start, "")
         self.assertIn(f"\nname: {NAME}\n", header)
@@ -32,9 +32,19 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(notes.split("## ", 1)[1].splitlines()[0], version())
         self.assertIn("Copyright © 2026 Héctor Jaraba", (ROOT / "LICENSE").read_text(encoding="utf-8"))
 
+    def test_cli_install_contains_only_runtime_files(self):
+        # A root SKILL.md makes the Skills CLI install the entire repository.
+        self.assertFalse((ROOT / "SKILL.md").exists())
+        self.assertEqual(list((ROOT / "skills").rglob("SKILL.md")), [SKILL_DIR / "SKILL.md"])
+        files = {path.relative_to(SKILL_DIR).as_posix() for path in SKILL_DIR.rglob("*")
+                 if path.is_file() and "__pycache__" not in path.parts}
+        self.assertEqual(files, set(RUNTIME))
+        self.assertEqual((SKILL_DIR / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
+
     def test_document_links_and_reference_reachability(self):
-        guides = list((ROOT / "references").glob("*.md"))
-        docs = [*ROOT.glob("*.md"), *guides, *ROOT.glob("examples/*.md"), ROOT / "evals/protocol.md"]
+        guides = list((SKILL_DIR / "references").glob("*.md"))
+        docs = [*ROOT.glob("*.md"), SKILL_DIR / "SKILL.md", *guides,
+                *ROOT.glob("examples/*.md"), ROOT / "evals/protocol.md"]
         links = {}
         for doc in docs:
             links[doc] = set()
@@ -44,11 +54,13 @@ class ReleaseTest(unittest.TestCase):
                 path, _, section = url.partition("#")
                 target = (doc.parent / path).resolve() if path else doc
                 self.assertTrue(target.exists(), f"{doc.name} links to missing {url}")
+                if doc.is_relative_to(SKILL_DIR):
+                    self.assertTrue(target.is_relative_to(SKILL_DIR), f"{doc.name} links outside the skill to {url}")
                 links[doc].add(target)
                 if section:
                     headings = re.findall(r"(?m)^#+ (.*)$", target.read_text(encoding="utf-8"))
                     self.assertIn(section, [h.lower().replace(" ", "-") for h in headings])
-        seen, pending = set(), {ROOT / "SKILL.md"}
+        seen, pending = set(), {SKILL_DIR / "SKILL.md"}
         while pending:
             path = pending.pop()
             seen.add(path)
@@ -60,7 +72,7 @@ class ReleaseTest(unittest.TestCase):
         data = (examples / "review.json").read_text(encoding="utf-8")
         self.assertEqual(render(json.loads(data)) + "\n", (examples / "review.md").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as work:
-            subprocess.run([sys.executable, "-B", str(ROOT / "scripts/export_tasks.py"), "--all"],
+            subprocess.run([sys.executable, "-B", str(SKILL_DIR / "scripts/export_tasks.py"), "--all"],
                            input=data, text=True, capture_output=True, check=True, cwd=work)
             exported = Path(work) / "tasks/deterministic-guardrails/G01.md"
             self.assertEqual(exported.read_bytes(), (examples / "G01.md").read_bytes())
@@ -74,13 +86,13 @@ class ReleaseTest(unittest.TestCase):
                     names = set(archive.namelist())
                     self.assertTrue(all(name.startswith(NAME + "/") for name in names))
                     self.assertIn(f"{NAME}/LICENSE", names)
-                    self.assertIn(f"{NAME}/SKILL.md", names)
                     if path == runtime:
-                        self.assertNotIn(f"{NAME}/CONTRIBUTING.md", names)
-                        self.assertFalse(any("/evals/" in name or "/.github/" in name for name in names))
-                        self.assertFalse(any("/assets/" in name or "/examples/" in name for name in names))
+                        self.assertEqual(names, {f"{NAME}/{file}" for file in RUNTIME})
                         archive.extractall(work)
                     else:
+                        self.assertNotIn(f"{NAME}/SKILL.md", names)
+                        for file in RUNTIME:
+                            self.assertIn(f"{NAME}/skills/{NAME}/{file}", names)
                         self.assertIn(f"{NAME}/CONTRIBUTING.md", names)
                         readme = archive.read(f"{NAME}/README.md").decode("utf-8")
                         for url in document_urls(readme):

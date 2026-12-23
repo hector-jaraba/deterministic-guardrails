@@ -8,17 +8,17 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.render_report import render
+from evals.skill import render
+from tools.package import ROOT, SKILL_DIR
 
 
-ROOT = Path(__file__).resolve().parents[1]
-GUIDE = (ROOT / "references/reports.md").read_text(encoding="utf-8")
+GUIDE = (SKILL_DIR / "references/reports.md").read_text(encoding="utf-8")
 EXAMPLES = re.findall(r"~~~json\n(.*?)\n~~~", GUIDE, flags=re.DOTALL)
 
 
 def run_report(data, *flags):
     return subprocess.run(
-        [sys.executable, "-B", str(ROOT / "scripts/render_report.py"), *flags],
+        [sys.executable, "-B", str(SKILL_DIR / "scripts/render_report.py"), *flags],
         input=json.dumps(data), text=True, capture_output=True, cwd=ROOT / "evals"
     )
 
@@ -196,7 +196,7 @@ class TaskExportTest(unittest.TestCase):
 
     def export(self, *args):
         return subprocess.run(
-            [sys.executable, "-B", str(ROOT / "scripts/export_tasks.py"), *args],
+            [sys.executable, "-B", str(SKILL_DIR / "scripts/export_tasks.py"), *args],
             input=json.dumps(self.plan), text=True, capture_output=True, cwd=self.root
         )
 

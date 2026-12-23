@@ -36,7 +36,7 @@ Add `-g` to install for all your projects. Omit `-a codex` to choose another sup
 <details>
 <summary>Manual Codex install without Node.js</summary>
 
-Copy the `deterministic-guardrails` folder from a checkout or an extracted [installable ZIP](CONTRIBUTING.md#build-the-archives) into `.agents/skills/` in your project or `~/.agents/skills/` for all projects. Keep `SKILL.md`, `references/`, `scripts/` and `LICENSE` together.
+Copy the [`skills/deterministic-guardrails/`](skills/deterministic-guardrails) folder from a checkout into `.agents/skills/` in your project or `~/.agents/skills/` for all projects. You can also extract the [installable ZIP](CONTRIBUTING.md#build-the-archives) directly into either location.
 
 </details>
 

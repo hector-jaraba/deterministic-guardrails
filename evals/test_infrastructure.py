@@ -7,10 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.render_report import render
-
-
-ROOT = Path(__file__).resolve().parents[1]
+from evals.skill import render
+from tools.package import ROOT, SKILL_DIR
 
 
 class InfrastructureTest(unittest.TestCase):
@@ -76,7 +74,7 @@ class InfrastructureTest(unittest.TestCase):
     def test_export_only_selected_setup_and_report_its_result(self):
         with tempfile.TemporaryDirectory() as work:
             subprocess.run(
-                [sys.executable, "-B", str(ROOT / "scripts/export_tasks.py"), "--ids", "I01"],
+                [sys.executable, "-B", str(SKILL_DIR / "scripts/export_tasks.py"), "--ids", "I01"],
                 cwd=work, input=json.dumps(self.plan), text=True, capture_output=True, check=True,
             )
             path = Path(work) / "tasks/deterministic-guardrails/I01.md"

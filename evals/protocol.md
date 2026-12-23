@@ -1,12 +1,12 @@
 # Behavioral evaluation
 
-Use [the scenarios](evals.json) to test decisions and resulting behavior. Keep the prompts and scoring notes outside the target project. The directories in `files` are standalone projects. Supply `SKILL.md`, `references/` and `scripts/` for the guided run.
+Use [the scenarios](evals.json) to test decisions and resulting behavior. Keep the prompts and scoring notes outside the target project. The directories in `files` are standalone projects. Supply the [installable skill folder](../skills/deterministic-guardrails) for the guided run.
 
 ## Check report formats
 
-Run `python3 -B -m unittest discover -s evals -v` from the skill root. The tests use the documented input examples and the standard library. They verify output stability, validation, ordering and empty states independently of the agent's engineering judgment.
+Run `python3 -B -m unittest discover -s evals -v` from the repository root. The tests use the documented input examples and the standard library. They verify output stability, validation, ordering and empty states independently of the agent's engineering judgment.
 
-For guided cases 1–3 and 6–9, expect one plan in the [report format](../references/reports.md). Case 4 needs only a clarification. Case 5 and implementation follow-ups need one result for every selected ID. Verify output against the actual evidence. Repeat a case without tool execution to check the manual layout. Never include report inputs or scratch files in a project diff.
+For guided cases 1–3 and 6–9, expect one plan in the [report format](../skills/deterministic-guardrails/references/reports.md). Case 4 needs only a clarification. Case 5 and implementation follow-ups need one result for every selected ID. Verify output against the actual evidence. Repeat a case without tool execution to check the manual layout. Never include report inputs or scratch files in a project diff.
 
 Check the executive counts against the recommendations and coverage rows. With more than five recommendations compare the compact output to `--full`. All IDs, prerequisite relationships and bulk choices must survive. Vary only the estimated cost and ensure the order and available actions stay identical. Inspect the exported tasks for confidence evidence and practical cost advice, including when duration is unknown.
 
