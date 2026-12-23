@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "deterministic-guardrails",
+  "version": "0.3.0",
+  "description": "Turn code review feedback, regression reports, and engineering guidelines into checks that run in your project.",
+  "author": {
+    "name": "Héctor Jaraba",
+    "url": "https://github.com/hector-jaraba"
+  },
+  "homepage": "https://github.com/hector-jaraba/deterministic-guardrails",
+  "repository": "https://github.com/hector-jaraba/deterministic-guardrails",
+  "license": "MIT",
+  "keywords": [
+    "developer tools",
+    "regression testing",
+    "linting",
+    "code review",
+    "continuous integration"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Deterministic Guardrails",
+        "shortDescription": "Turn feedback into checks",
+        "longDescription": "Turn code review comments, bug reports, and repository guidelines into automated checks. Deterministic Guardrails inspects the tests, linters, and CI commands already in your project. It proposes a check for each gap and shows a case that should fail and a nearby case that should pass. Choose which checks to implement or export as Markdown tasks. New tooling requires separate approval. Repository audits require access to the relevant files. Editing and verification depend on the tools available in your session.",
+        "developerName": "Héctor Jaraba",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Review repository coverage",
+          "Propose checks",
+          "Export Markdown tasks",
+          "Implement and verify selected checks"
+        ],
+        "websiteURL": "https://github.com/hector-jaraba/deterministic-guardrails",
+        "supportURL": "https://github.com/hector-jaraba/deterministic-guardrails/issues",
+        "defaultPrompt": [
+          "Audit this repository for rules in AGENTS.md that our checks miss.",
+          "Turn these code review comments into a plan for regression tests.",
+          "Check whether our CI runs the existing checks for this change."
+        ],
+        "brandColor": "#BF4520",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

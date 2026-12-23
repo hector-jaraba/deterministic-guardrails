@@ -1,5 +1,6 @@
-"""Build installable and full source archives from explicit, public project files."""
+"""Build standalone skill, source and OpenAI plugin archives."""
 
+import json
 import re
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -17,7 +18,7 @@ RUNTIME = (
 )
 SOURCE_ONLY = (
     "README.md", "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE", ".gitignore", ".github/workflows/validate.yml",
-    "assets/logo.png", "assets/workflow.svg", "assets/verification.svg",
+    "assets/workflow.svg", "assets/verification.svg",
     "tools/package.py", "examples/*.md", "examples/*.json",
     "examples/file-size/AGENTS.md", "examples/file-size/eslint.config.mjs",
     "examples/file-size/src/sum.js", "evals/*.py",
@@ -33,16 +34,27 @@ def version():
 
 
 def package(destination):
+    release = version()
+    manifest = ROOT / "plugin.json"
+    metadata = json.loads(manifest.read_text(encoding="utf-8"))
+    if metadata.get("name") != NAME or metadata.get("version") != release:
+        raise ValueError("Keep the name and version in plugin.json and SKILL.md in sync")
+
     destination.mkdir(parents=True, exist_ok=True)
-    runtime = {SKILL_DIR / file for file in RUNTIME}
-    source = runtime | {p for pattern in SOURCE_ONLY for p in ROOT.glob(pattern)}
-    for suffix, base, files in (("", SKILL_DIR, runtime), ("-source", ROOT, source)):
-        target = destination / f"{NAME}-v{version()}{suffix}.zip"
+    runtime = [SKILL_DIR / file for file in RUNTIME]
+    plugin = [manifest, ROOT / "assets/logo.png", *runtime]
+    source = set(plugin) | {p for pattern in SOURCE_ONLY for p in ROOT.glob(pattern)}
+    for suffix, base, prefix, files in (
+        ("", SKILL_DIR, NAME, sorted(runtime)),
+        ("-source", ROOT, NAME, sorted(source)),
+        ("-openai", ROOT, "", plugin),
+    ):
+        target = destination / f"{NAME}-v{release}{suffix}.zip"
         with ZipFile(target, "w") as archive:
-            for path in sorted(files):
+            for path in files:
                 if path.is_symlink() or path.resolve() != path or not path.is_file():
                     raise ValueError(f"Expected a regular project file at {path}")
-                entry = ZipInfo(f"{NAME}/{path.relative_to(base).as_posix()}")
+                entry = ZipInfo((Path(prefix) / path.relative_to(base)).as_posix())
                 entry.create_system = 3
                 entry.external_attr = 0o100644 << 16
                 archive.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED)

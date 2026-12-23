@@ -1,4 +1,4 @@
-"""Check the published examples and both packages using only the standard library."""
+"""Check the published examples and distribution archives using the standard library."""
 
 import json
 import re
@@ -77,9 +77,46 @@ class ReleaseTest(unittest.TestCase):
             exported = Path(work) / "tasks/deterministic-guardrails/G01.md"
             self.assertEqual(exported.read_bytes(), (examples / "G01.md").read_bytes())
 
+    def test_openai_listing(self):
+        plugin = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(plugin["$schema"], "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json")
+        self.assertEqual(plugin["name"], NAME)
+        self.assertEqual(plugin["version"], version())
+        self.assertEqual(plugin["license"], "MIT")
+        listing = plugin["extensions"]["com.openai"]["interface"]
+        self.assertEqual(listing["developerName"], plugin["author"]["name"])
+        self.assertEqual(listing["category"], "Developer Tools")
+        for field, limit in (("displayName", 30), ("shortDescription", 30),
+                             ("longDescription", 4000), ("developerName", 80)):
+            self.assertTrue(listing[field].strip())
+            self.assertLessEqual(len(listing[field]), limit)
+        prompts = listing["defaultPrompt"]
+        self.assertLessEqual(len(prompts), 3)
+        self.assertEqual(len(prompts), len(set(prompts)))
+        for prompt in prompts:
+            self.assertTrue(0 < len(prompt) <= 128 and "@" not in prompt)
+
+    def test_openai_package_matches_standalone_skill(self):
+        with tempfile.TemporaryDirectory() as work:
+            runtime, _, plugin = package(Path(work))
+            self.assertEqual(plugin.name, f"{NAME}-v{version()}-openai.zip")
+            with ZipFile(runtime) as standalone, ZipFile(plugin) as archive:
+                self.assertIsNone(archive.testzip())
+                expected = {"plugin.json", "assets/logo.png"}
+                expected.update(f"skills/{name}" for name in standalone.namelist())
+                self.assertCountEqual(archive.namelist(), expected)
+                for name in standalone.namelist():
+                    self.assertEqual(archive.read(f"skills/{name}"), standalone.read(name))
+                manifest = archive.read("plugin.json")
+                self.assertEqual(manifest, (ROOT / "plugin.json").read_bytes())
+                listing = json.loads(manifest)["extensions"]["com.openai"]["interface"]
+                for field in ("composerIcon", "logo"):
+                    self.assertEqual(listing[field], "./assets/logo.png")
+                self.assertEqual(archive.read("assets/logo.png"), (ROOT / "assets/logo.png").read_bytes())
+
     def test_installable_and_source_packages(self):
         with tempfile.TemporaryDirectory() as work:
-            runtime, source = package(Path(work))
+            runtime, source, _ = package(Path(work))
             for path in (runtime, source):
                 with ZipFile(path) as archive:
                     self.assertIsNone(archive.testzip())
@@ -91,6 +128,7 @@ class ReleaseTest(unittest.TestCase):
                         archive.extractall(work)
                     else:
                         self.assertNotIn(f"{NAME}/SKILL.md", names)
+                        self.assertIn(f"{NAME}/plugin.json", names)
                         for file in RUNTIME:
                             self.assertIn(f"{NAME}/skills/{NAME}/{file}", names)
                         self.assertIn(f"{NAME}/CONTRIBUTING.md", names)
