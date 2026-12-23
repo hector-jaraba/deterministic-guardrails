@@ -1,6 +1,6 @@
-# Three ways to try the skill
+# Guardrail walkthroughs
 
-Use a fresh disposable copy of a fixture for each run. Include hidden files. Each fixture is a standalone project and can be tested without downloading application dependencies.
+Use a fresh disposable copy of each sample project, including its hidden files.
 
 ## 1. Turn a line in AGENTS.md into a lint rule
 
@@ -30,7 +30,7 @@ eslint src
 
 The error points to physical line 303 because the first two lines are excluded from the count. A line with code and a trailing comment still counts. Remove the extra code line and run `eslint src` again to confirm the check passes.
 
-You can also reproduce the published plan without running an agent. From the skill source root, run `python3 -B scripts/render_report.py < examples/review.json`.
+If you exported a task, resume later with `$deterministic-guardrails implement tasks/deterministic-guardrails/G01.md`. The agent rechecks coverage before editing. You can also [render the sample plan](../CONTRIBUTING.md#check-the-published-example) without running an agent.
 
 ## 2. Protect a bug fix against regression
 
@@ -47,3 +47,18 @@ Open a copy of [the Java project](../evals/files/java). Use Make and JDK 11 or l
 > $deterministic-guardrails Audit the repository against ADR-12. We must block new indirect storage dependencies while the existing bridge is migrated.
 
 The existing check catches a direct dependency. Look for a proposal to trace indirect paths and a separate, temporary exception for the legacy path. Select both explicitly. In a clean copy, add `requires shop.bridge;` to the model module. Run `make check`. The new path through the model must fail even though it uses the same bridge as the original exception.
+
+## 4. Decide whether a project needs new testing tools
+
+Try this prompt in a project that uses Bun.
+
+> $deterministic-guardrails We fixed a retry that charged the same order twice. How can we catch that regression with our current tooling?
+
+The agent should inspect the package scripts, runtime and CI commands. Two projects with a Bun lockfile can need different recommendations.
+
+| What the agent finds | What to expect |
+| --- | --- |
+| Bun runs the code and the project has no test suite. | The agent may propose setting up `bun:test` and show which regression checks would use it. |
+| Bun installs packages and CI already runs a compatible test suite. | The agent should extend the existing suite. |
+
+If the plan proposes new tooling, ask “Show another option for I01” or “Keep our current tools and save the retry check as a task.” Declining a tool keeps the underlying check available. A missing pre-commit hook alone doesn't justify adding one.

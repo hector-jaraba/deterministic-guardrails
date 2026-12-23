@@ -1,0 +1,38 @@
+# Contributing
+
+Run the commands below from the repository root with Python 3.9 or later. The validation and packaging scripts use only the standard library.
+
+## Validate changes
+
+```sh
+python3 -B -m unittest discover -s evals -v
+```
+
+The suite checks the skill metadata, documentation links, report formatting, task exports and release archives. The [validation workflow](.github/workflows/validate.yml) runs the suite and builds both archives on pushes and pull requests.
+
+For changes to how the agent interprets requirements or selects checks, follow the [evaluation protocol](evals/protocol.md). Use disposable copies of the sample projects. The automated tests verify how the helpers handle structured input. Evaluating the agent also requires observing the decisions it makes from a prompt.
+
+## Check the published example
+
+The [sample plan](examples/review.md) and [exported task](examples/G01.md) come from [the same input](examples/review.json). To preview the plan, pass that input to the renderer.
+
+```sh
+python3 -B scripts/render_report.py < examples/review.json
+```
+
+If you change the example, keep the [README](README.md#from-guidance-to-a-300-line-lint-rule), [walkthrough](examples/walkthroughs.md) and sample output consistent. The release tests compare both Markdown files with fresh output.
+
+## Build the archives
+
+```sh
+python3 -B tools/package.py
+```
+
+The packager reads the version from [SKILL.md](SKILL.md) and writes two ZIP files to `dist/`.
+
+| Archive | Contents |
+| --- | --- |
+| `deterministic-guardrails-v<version>.zip` | Installable skill with its references, scripts and license. |
+| `deterministic-guardrails-v<version>-source.zip` | Full source including documentation, examples, evaluations and packaging tools. |
+
+When adding files, check the [package manifest](tools/package.py) and run the tests from an extracted source archive to catch missing files.

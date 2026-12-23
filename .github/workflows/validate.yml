@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # setup-python provides Python 3.9 on this image.
     timeout-minutes: 5
     strategy:
       matrix:

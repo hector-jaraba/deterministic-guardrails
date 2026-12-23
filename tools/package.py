@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = "deterministic-guardrails"
 RUNTIME = ("SKILL.md", "LICENSE", "references/*.md", "scripts/*.py")
 SOURCE = RUNTIME + (
-    "README.md", "CHANGELOG.md", ".gitignore", ".github/workflows/validate.yml",
+    "README.md", "CONTRIBUTING.md", "CHANGELOG.md", ".gitignore", ".github/workflows/validate.yml",
     "assets/logo.png", "assets/workflow.svg", "assets/verification.svg",
     "tools/package.py", "examples/*.md", "examples/*.json",
     "examples/file-size/AGENTS.md", "examples/file-size/eslint.config.mjs",

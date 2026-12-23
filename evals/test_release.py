@@ -76,10 +76,12 @@ class ReleaseTest(unittest.TestCase):
                     self.assertIn(f"{NAME}/LICENSE", names)
                     self.assertIn(f"{NAME}/SKILL.md", names)
                     if path == runtime:
+                        self.assertNotIn(f"{NAME}/CONTRIBUTING.md", names)
                         self.assertFalse(any("/evals/" in name or "/.github/" in name for name in names))
                         self.assertFalse(any("/assets/" in name or "/examples/" in name for name in names))
                         archive.extractall(work)
                     else:
+                        self.assertIn(f"{NAME}/CONTRIBUTING.md", names)
                         readme = archive.read(f"{NAME}/README.md").decode("utf-8")
                         for url in document_urls(readme):
                             if url.startswith("assets/"):
