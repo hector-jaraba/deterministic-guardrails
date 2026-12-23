@@ -9,6 +9,12 @@
 </p>
 
 <p align="center">
+  <a href="https://skills.sh/hector-jaraba/deterministic-guardrails">
+    <img src="https://img.shields.io/badge/dynamic/xml?url=https://www.skills.sh/hector-jaraba/deterministic-guardrails&amp;query=//span%5Bcontains(.,%27total+install%27)%5D/text()%5B1%5D&amp;label=skills.sh+installs&amp;labelColor=2d3142&amp;color=bf4520" alt="Deterministic Guardrails installs on skills.sh">
+  </a>
+</p>
+
+<p align="center">
   <a href="#install">Install</a> ·
   <a href="#try-it">Try it</a> ·
   <a href="examples/walkthroughs.md">Examples</a> ·
